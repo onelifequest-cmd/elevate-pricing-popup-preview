@@ -1,0 +1,158 @@
+<!-- ===== Elevate Financial Solutions: pricing-page lead gate (start) =====
+     Paste once into the pricing page's Custom JS/HTML (or Tracking Code > Footer). Self-contained: no libraries.
+     Edit CONFIG only. Leave endpoint empty = TEST MODE (nothing is sent). -->
+<style id="ej-gate-css">
+html.ej-locked,html.ej-locked body{overflow:hidden}
+html.ej-locked #preview-container{filter:blur(9px);pointer-events:none;user-select:none}
+#ej-gate{position:fixed;inset:0;z-index:2147482000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,12,28,.78);font-family:Inter,Arial,Helvetica,sans-serif;-webkit-overflow-scrolling:touch}
+#ej-gate.ej-open{display:flex}
+#ej-gate *{box-sizing:border-box}
+.ej-card{position:relative;width:100%;max-width:480px;max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:#091732;border-radius:12px;border-top:5px solid #d09442;box-shadow:0 20px 60px rgba(0,0,0,.55);padding:26px 24px 20px}
+.ej-head{margin:-26px -24px 16px;padding:16px 24px 12px;background:#091732;border-radius:7px 7px 0 0;text-align:center}
+.ej-logo{display:inline-block;height:44px;width:auto}
+.ej-x{position:absolute;top:6px;right:6px;z-index:2;width:44px;height:44px;border:0;background:transparent;color:#fff;font-size:28px;line-height:1;cursor:pointer;border-radius:8px}
+.ej-x:hover{background:rgba(255,255,255,.15)}
+.ej-card h2{margin:0 0 6px;font:800 22px/1.2 Inter,Arial,sans-serif;text-align:center;color:#091732}
+.ej-sub{margin:0 0 16px;text-align:center;font-size:14px;line-height:1.45;color:#3b4660}
+.ej-row{display:flex;gap:10px}
+.ej-row>.ej-f{flex:1;min-width:0}
+.ej-f{margin-bottom:12px}
+.ej-f label{display:block;margin-bottom:4px;font-size:13px;font-weight:600}
+.ej-f input[type=text],.ej-f input[type=email],.ej-f input[type=tel]{width:100%;height:46px;padding:0 12px;border:1.5px solid #b9c0cf;border-radius:8px;font:16px Inter,Arial,sans-serif;color:#091732;background:#fff}
+.ej-f input:focus,.ej-x:focus-visible,.ej-btn:focus-visible,.ej-chk input:focus-visible,.ej-card a:focus-visible,.ej-reopen:focus-visible{outline:3px solid #d09442;outline-offset:2px}
+.ej-f input[aria-invalid=true]{border-color:#c0261d}
+.ej-err{display:none;margin-top:3px;font-size:12px;color:#c0261d}
+.ej-f input[aria-invalid=true]+.ej-err{display:block}
+.ej-consent{margin:6px 0 10px;padding:10px 12px;background:#f3f4f7;border-radius:8px}
+.ej-consent p.ej-opt{margin:0 0 8px;font-size:12px;font-weight:700;color:#091732}
+.ej-chk{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:12px;line-height:1.45;color:#2b3550}
+.ej-chk:last-child{margin-bottom:0}
+.ej-chk input{flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;accent-color:#091732}
+.ej-use{margin:0 0 12px;font-size:12px;line-height:1.45;color:#3b4660}
+.ej-use a,.ej-chk a{color:#091732;font-weight:700;text-decoration:underline}
+.ej-btn{width:100%;height:52px;border:0;border-radius:8px;background:#001514;color:#fff;font:800 16px Inter,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;border-bottom:3px solid #d09442}
+.ej-btn:hover{background:#0b2a28}
+.ej-btn[disabled]{opacity:.65;cursor:wait}
+.ej-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ej-status{min-height:18px;margin:8px 0 0;font-size:12px;text-align:center;color:#c0261d}
+.ej-reopen{display:none;position:fixed;left:50%;bottom:44px;transform:translateX(-50%);z-index:2147481000;background:#001514;color:#fff;border:0;border-bottom:3px solid #d09442;border-radius:8px;padding:14px 22px;font:800 15px Inter,Arial,sans-serif;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+html.ej-locked .ej-reopen.ej-show{display:block}
+@media (max-width:480px){#ej-gate{padding:0;align-items:flex-end}.ej-card{max-width:none;max-height:94dvh;border-radius:16px 16px 0 0;padding:22px 16px 18px}.ej-head{margin:-22px -16px 14px;border-radius:11px 11px 0 0}.ej-row{flex-direction:column;gap:0}}
+@media (prefers-reduced-motion:no-preference){.ej-card{animation:ejin .25s ease-out}@keyframes ejin{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}}
+</style>
+<script id="ej-gate-js">
+(function(){
+  /* ---- CONFIG: only edit here ---- */
+  var CONFIG={
+    business:'Elevate Financial Solutions',
+    endpoint:'',            /* TEST MODE while empty. Live: the CRM inbound-webhook URL (stored by Auto 3, never in chat) */
+    privacyUrl:'privacy-policy-draft.html', /* LIVE: [CLIENT TO PROVIDE] their real Privacy Policy URL */
+    homeUrl:'https://elevatefinancialhq.com',
+    logo:'https://images.leadconnectorhq.com/image/f_webp/q_80/r_320/u_https://assets.cdn.filesafe.space/7GH1fYWCdexj5oR6tCLW/media/d7712a7d-7056-4543-bf6c-3b04fcc151b9.png',
+    storageKey:'ej_pricing_unlocked_v1',
+    cookieDays:365,
+    tag:'pricing inquiry'
+  };
+  var root=document.documentElement;
+  var SMS_TEXT='By checking this box, I agree to receive marketing and informational text messages from '+CONFIG.business+' at the number provided, including messages sent by automated technology. Consent is not a condition of purchase. Msg & data rates may apply. Msg frequency varies. Reply STOP to unsubscribe, HELP for help.';
+  var EMAIL_TEXT='By checking this box, I agree to receive marketing emails from '+CONFIG.business+' at the email address provided. I can unsubscribe at any time using the link in any email.';
+  function getUnlocked(){
+    try{if(localStorage.getItem(CONFIG.storageKey))return true}catch(e){}
+    return document.cookie.indexOf(CONFIG.storageKey+'=1')>-1;
+  }
+  function setUnlocked(){
+    try{localStorage.setItem(CONFIG.storageKey,String(Date.now()))}catch(e){}
+    document.cookie=CONFIG.storageKey+'=1;max-age='+(CONFIG.cookieDays*86400)+';path=/;SameSite=Lax';
+  }
+  function clearUnlocked(){
+    try{localStorage.removeItem(CONFIG.storageKey)}catch(e){}
+    document.cookie=CONFIG.storageKey+'=;max-age=0;path=/';
+  }
+  document.addEventListener('click',function(e){if(e.target&&e.target.id==='ej-reset'){e.preventDefault();clearUnlocked();location.reload()}}); /* preview-only helper */
+  if(getUnlocked())return; /* returning visitor: no popup, pricing visible */
+  root.classList.add('ej-locked');
+
+  var gate,card,form,statusEl,lastFocus,reopen,content;
+  function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
+  function build(){
+    gate=el('<div id="ej-gate" role="dialog" aria-modal="true" aria-labelledby="ej-title" aria-describedby="ej-desc"><div class="ej-card">'
+    +'<button type="button" class="ej-x" aria-label="Close this form">&times;</button>'
+    +'<div class="ej-head"><img class="ej-logo" src="'+CONFIG.logo+'" alt="'+CONFIG.business+'"></div>'
+    +'<h2 id="ej-title">See Our Pricing Plans</h2>'
+    +'<p class="ej-sub" id="ej-desc">Tell us where to reach you and your plans open right away.</p>'
+    +'<form novalidate autocomplete="on">'
+    +'<div class="ej-row"><div class="ej-f"><label for="ej-fn">First name</label><input id="ej-fn" name="firstName" type="text" autocomplete="given-name" required aria-describedby="ej-fn-e"><div class="ej-err" id="ej-fn-e">Please enter your first name.</div></div>'
+    +'<div class="ej-f"><label for="ej-ln">Last name</label><input id="ej-ln" name="lastName" type="text" autocomplete="family-name" required aria-describedby="ej-ln-e"><div class="ej-err" id="ej-ln-e">Please enter your last name.</div></div></div>'
+    +'<div class="ej-f"><label for="ej-em">Email address</label><input id="ej-em" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="ej-em-e"><div class="ej-err" id="ej-em-e">Please enter a valid email address.</div></div>'
+    +'<div class="ej-f"><label for="ej-ph">Phone number</label><input id="ej-ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="ej-ph-e"><div class="ej-err" id="ej-ph-e">Please enter a valid phone number.</div></div>'
+    +'<div class="ej-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>'
+    +'<div class="ej-consent" role="group" aria-labelledby="ej-opt"><p class="ej-opt" id="ej-opt">Optional. You can see pricing without checking either box.</p>'
+    +'<label class="ej-chk"><input type="checkbox" name="smsConsent" value="yes"><span>'+SMS_TEXT+' <a href="'+CONFIG.privacyUrl+'" target="_blank" rel="noopener">Privacy Policy</a></span></label>'
+    +'<label class="ej-chk"><input type="checkbox" name="emailConsent" value="yes"><span>'+EMAIL_TEXT+'</span></label></div>'
+    +'<p class="ej-use"><strong>How we use your information:</strong> we use your name, email and phone number to show you our pricing, to reply to your inquiry and, only if you check a box above, to send you the marketing messages you chose. Read our <a href="'+CONFIG.privacyUrl+'" target="_blank" rel="noopener">Privacy Policy</a>.</p>'
+    +'<button type="submit" class="ej-btn">View Pricing</button>'
+    +'<p class="ej-status" role="status" aria-live="polite"></p></form></div></div>');
+    document.body.appendChild(gate);
+    card=gate.firstChild; form=gate.querySelector('form'); statusEl=gate.querySelector('.ej-status');
+    reopen=el('<button type="button" class="ej-reopen">View Pricing</button>'); document.body.appendChild(reopen);
+    content=document.getElementById('preview-container');
+    gate.querySelector('.ej-x').addEventListener('click',closeGate);
+    reopen.addEventListener('click',openGate);
+    gate.addEventListener('mousedown',function(e){if(e.target===gate)closeGate()});
+    document.addEventListener('keydown',onKey,true);
+    form.addEventListener('submit',onSubmit);
+    form.addEventListener('input',function(e){if(e.target.getAttribute('aria-invalid')==='true')e.target.setAttribute('aria-invalid','false');statusEl.textContent=''});
+  }
+  function focusables(){return [].slice.call(gate.querySelectorAll('button,input,a[href]')).filter(function(n){return !n.disabled&&n.offsetParent!==null&&n.tabIndex!==-1})}
+  function onKey(e){
+    if(!gate.classList.contains('ej-open'))return;
+    if(e.key==='Escape'){e.preventDefault();closeGate();return}
+    if(e.key==='Tab'){var f=focusables();if(!f.length)return;var a=f[0],z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+      else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}
+  }
+  function setInert(on){if(!content)return;try{content.inert=on}catch(e){} if(on)content.setAttribute('aria-hidden','true');else content.removeAttribute('aria-hidden')}
+  function openGate(){lastFocus=document.activeElement;gate.classList.add('ej-open');reopen.classList.remove('ej-show');setInert(true);setTimeout(function(){var f=gate.querySelector('#ej-fn');f&&f.focus()},30)}
+  function closeGate(){gate.classList.remove('ej-open');reopen.classList.add('ej-show');if(lastFocus&&lastFocus.focus&&document.body.contains(lastFocus)&&lastFocus!==document.body)lastFocus.focus();else reopen.focus()}
+  function digits(v){return (v||'').replace(/\D/g,'')}
+  function validate(){
+    var ok=true,first=null;
+    function chk(id,good){var i=form.querySelector(id);i.setAttribute('aria-invalid',good?'false':'true');if(!good){ok=false;if(!first)first=i}}
+    chk('#ej-fn',form.firstName.value.trim().length>0);
+    chk('#ej-ln',form.lastName.value.trim().length>0);
+    chk('#ej-em',/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim()));
+    var d=digits(form.phone.value); chk('#ej-ph',d.length===10||(d.length===11&&d[0]==='1'));
+    if(first)first.focus();
+    return ok;
+  }
+  function payload(){
+    var d=digits(form.phone.value);if(d.length===10)d='1'+d;
+    var sms=form.smsConsent.checked,em=form.emailConsent.checked,tags=[CONFIG.tag];
+    if(sms)tags.push('sms consent');if(em)tags.push('email consent');
+    return {firstName:form.firstName.value.trim(),lastName:form.lastName.value.trim(),email:form.email.value.trim().toLowerCase(),phone:'+'+d,
+      tags:tags,smsConsent:sms,emailConsent:em,smsConsentText:sms?SMS_TEXT:'',emailConsentText:em?EMAIL_TEXT:'',
+      consentTimestamp:new Date().toISOString(),source:'Pricing page lead gate',pageUrl:location.href.split('#')[0],privacyUrl:CONFIG.privacyUrl,userAgent:navigator.userAgent};
+  }
+  function send(p){
+    if(!CONFIG.endpoint){window.__ejLastSubmission=p;try{console.log('[TEST MODE] would send',p)}catch(e){}return}
+    try{fetch(CONFIG.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p),keepalive:true,mode:'cors'}).catch(function(){queue(p)})}catch(e){queue(p)}
+  }
+  function queue(p){try{var q=JSON.parse(localStorage.getItem('ej_pricing_queue')||'[]');q.push(p);localStorage.setItem('ej_pricing_queue',JSON.stringify(q))}catch(e){}}
+  function onSubmit(e){
+    e.preventDefault();
+    if(form.company.value)return; /* honeypot: bots only */
+    if(!validate()){statusEl.textContent='Please fix the highlighted fields.';return}
+    statusEl.textContent='';
+    send(payload());
+    setUnlocked();
+    gate.classList.remove('ej-open');reopen.classList.remove('ej-show');
+    root.classList.remove('ej-locked');setInert(false);
+    document.removeEventListener('keydown',onKey,true);
+    var h=document.querySelector('#preview-container h1,#preview-container .c-heading');
+    if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:false})}
+  }
+  function init(){build();openGate()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- ===== Elevate Financial Solutions: pricing-page lead gate (end) ===== -->
